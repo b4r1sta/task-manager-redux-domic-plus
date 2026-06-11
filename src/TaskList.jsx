@@ -1,6 +1,11 @@
 import React from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectAllTasks, toggleTask, deleteTask } from './tasksSlice';
 
-export default function TaskList({ tasks, onToggle, onDelete }) {
+export default function TaskList() {
+    const tasks = useSelector(selectAllTasks);
+    const dispatch = useDispatch();
+
     if (tasks.length === 0) {
         return <p style={{ textAlign: 'center', color: '#7f8c8d' }}>Задач пока нет. Добавьте первую!</p>;
     }
@@ -13,7 +18,7 @@ export default function TaskList({ tasks, onToggle, onDelete }) {
                         type="checkbox"
                         className="checkbox"
                         checked={task.completed}
-                        onChange={() => onToggle(task.id)}
+                        onChange={() => dispatch(toggleTask(task.id))}
                     />
                     
                     <div className="task-info">
@@ -24,7 +29,7 @@ export default function TaskList({ tasks, onToggle, onDelete }) {
                         </div>
                     </div>
 
-                    <button className="delete-btn" onClick={() => onDelete(task.id)}>
+                    <button className="delete-btn" onClick={() => dispatch(deleteTask(task.id))}>
                         Удалить
                     </button>
                 </li>

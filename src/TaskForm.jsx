@@ -1,14 +1,20 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addTask } from './tasksSlice';
 
-export default function TaskForm({ onAdd }) {
+export default function TaskForm() {
+    
     const [text, setText] = useState('');
     const [tag, setTag] = useState('Учеба');
+    
+    const dispatch = useDispatch();
 
     const handleSubmit = (e) => {
-        e.preventDefault(); // Предотвращаем перезагрузку страницы
+        e.preventDefault();
         if (text.trim()) {
-            onAdd(text, tag);
-            setText(''); // Очищаем поле после добавления
+            // Отправляем экшен в Redux
+            dispatch(addTask(text, tag));
+            setText('');
         }
     };
 
